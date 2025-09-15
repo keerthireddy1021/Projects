@@ -1,0 +1,31 @@
+<h2>Enrolled Students</h2>
+<table border="1">
+  <tr>
+    <th>Student Name</th>
+    <th>Roll No</th>
+    <th>Enroll Status</th>
+    <th>Upload Marks</th>
+  </tr>
+  {% for enroll, stu in enrollments %}
+  <tr>
+    <td>{{ stu.student_name }}</td>
+    <td>{{ stu.roll_number }}</td>
+    <td>{{ enroll.status }}</td>
+    <td>
+      <form method="POST" action="{{ url_for('upload_marks', subject_id=subject_id) }}">
+        <input type="hidden" name="student_id" value="{{ stu.student_id }}">
+        <input type="text" name="marks_obtained" placeholder="Marks">
+        <input type="text" name="max_marks" placeholder="Max">
+        <select name="exam_type">
+          <option>Midterm</option>
+          <option>Final</option>
+          <option>Assignment</option>
+          <option>Practical</option>
+        </select>
+        <input type="text" name="grade" placeholder="Grade">
+        <button type="submit">Upload</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>

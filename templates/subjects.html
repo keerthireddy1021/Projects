@@ -1,0 +1,14 @@
+<h2>Subjects for Course {{ course_id }}</h2>
+<ul>
+  {% for s in subjects %}
+    <li>
+      {{ s.subject_name }} ({{ s.subject_code }}) - Semester {{ s.semester }}
+      <form method="POST" action="{{ url_for('enroll_subject', subject_id=s.subject_id) }}">
+        <input type="hidden" name="course_id" value="{{ course_id }}">
+        <input type="text" name="semester" placeholder="Semester" required>
+        <input type="text" name="academic_year" placeholder="Academic Year" required>
+        <button type="submit">Enroll</button>
+      </form>
+    </li>
+  {% endfor %}
+</ul>

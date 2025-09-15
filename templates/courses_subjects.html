@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enrolled Subjects</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; padding: 15px; color: white; text-align: center; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        h2 { margin-top: 0; }
+        .alert { background: #e6a23c; color: white; padding: 10px; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background: #3498db; color: white; }
+        .links a { display: inline-block; margin: 10px; padding: 10px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; }
+        .links a:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>{{ student.student_name }} - Enrolled Subjects</h1>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Enrolled Subjects</h2>
+            {% if enrollments %}
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Course</th>
+        </tr>
+        {% for subject_name, course_name in enrollments %}
+            <tr>
+                <td>{{ subject_name }}</td>
+                <td>{{ course_name }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <div class="alert">⚠ No courses/subjects found.</div>
+            {% endif %}
+
+        </div>
+
+        <div class="card links">
+            <h2>Quick Links</h2>
+            <a href="#">👤 View Profile</a>
+            <a href="#">📊 View Marks</a>
+            <a href="#">💰 Fee Details</a>
+            <a href="{{ url_for('student_dashboard', student_id=student.student_id) }}" class="back-btn">⬅ Back to Dashboard</a>
+
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<h2>Your Enrolled Subjects</h2>
+<table border="1">
+  <tr>
+    <th>Subject</th>
+    <th>Code</th>
+    <th>Semester</th>
+    <th>Academic Year</th>
+    <th>Status</th>
+  </tr>
+  {% for enroll, subj in enrollments %}
+  <tr>
+    <td>{{ subj.subject_name }}</td>
+    <td>{{ subj.subject_code }}</td>
+    <td>{{ enroll.semester }}</td>
+    <td>{{ enroll.academic_year }}</td>
+    <td>{{ enroll.status }}</td>
+  </tr>
+  {% endfor %}
+</table>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Information</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Faculty Information</h2>
+
+    {% if faculty %}
+        <table border="1" cellpadding="8">
+            <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Email</th>
+            </tr>
+            {% for f in faculty %}
+            <tr>
+                <td>{{ f.name }}</td>
+                <td>{{ f.subject }}</td>
+                <td>{{ f.email }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No faculty details available.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('student_dashboard') }}">⬅ Back to Dashboard</a>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; padding: 15px; color: white; text-align: center; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        h2 { margin-top: 0; }
+        .links a { display: inline-block; margin: 10px; padding: 10px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; }
+        .links a:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Welcome, {{ student.student_name }}</h1>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>My Profile</h2>
+            <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+            <p><strong>Email:</strong> {{ student.student_email }}</p>
+            <p><strong>Phone:</strong> {{ student.student_phone or 'N/A' }}</p>
+            <p><strong>DOB:</strong> {{ student.student_dob or 'N/A' }}</p>
+            <p><strong>Gender:</strong> {{ student.student_gender or 'N/A' }}</p>
+            <p><strong>Address:</strong> {{ student.student_address or 'N/A' }}</p>
+            <p><strong>Course:</strong> {{ student.course.course_name }} ({{ student.course.course_code }})</p>
+        </div>
+
+        <div class="card links">
+            <h2>Quick Links</h2>
+            <a href="#">📘 Courses & Subjects</a>
+            <a href="#">💰 Fee Details</a>
+            <a href="#">📊 View Marks</a>
+            <a href="{{ url_for('student_dashboard', student_id=student.student_id) }}" class="back-btn">⬅ Back to Dashboard</a>
+
+            <a href="{{ url_for('logout') }}">🚪 Logout</a>
+
+        </div>
+    </div>
+</body>
+</html>

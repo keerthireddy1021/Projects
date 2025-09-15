@@ -1,0 +1,10 @@
+<h2>Admin Dashboard</h2>
+<p>Total Students: {{ students }}</p>
+<p>Total Faculty: {{ faculty }}</p>
+<h3>Courses</h3>
+<ul>
+  {% for c in courses %}
+    <li>{{ c.course_name }} ({{ c.course_code }}) - {{ c.department }}</li>
+  {% endfor %}
+</ul>
+<a href="{{ url_for('admin_courses') }}">Manage Courses</a>

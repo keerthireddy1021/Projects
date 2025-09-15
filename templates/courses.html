@@ -1,0 +1,9 @@
+<h2>Available Courses</h2>
+<ul>
+  {% for c in courses %}
+    <li>
+      {{ c.course_name }} ({{ c.course_code }}) - {{ c.department }}
+      <a href="{{ url_for('view_subjects', course_id=c.course_id) }}">View Subjects</a>
+    </li>
+  {% endfor %}
+</ul>

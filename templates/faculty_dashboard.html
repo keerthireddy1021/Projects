@@ -1,0 +1,10 @@
+<h2>Faculty Dashboard</h2>
+<h3>Your Subjects</h3>
+<ul>
+  {% for s in subjects %}
+    <li>
+      {{ s.subject_name }} ({{ s.subject_code }})
+      <a href="{{ url_for('view_students_in_subject', subject_id=s.subject_id) }}">View Students</a>
+    </li>
+  {% endfor %}
+</ul>

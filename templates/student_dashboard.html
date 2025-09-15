@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; margin: 0; padding: 0; }
+        .navbar { background: #2c3e50; padding: 15px; color: white; text-align: center; }
+        nav { background: #34495e; padding: 12px; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; }
+        nav ul li { margin: 0 15px; }
+        nav ul li a { color: white; text-decoration: none; font-weight: bold; }
+        nav ul li a:hover { text-decoration: underline; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 20px; margin: 20px auto; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); max-width: 800px; }
+        h2 { margin-top: 0; }
+        .links a { display: inline-block; margin: 10px; padding: 10px 15px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; }
+        .links a:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Welcome, {{ student.student_name }}</h1>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('view_profile') }}">View Profile</a></li>
+            <li><a href="{{ url_for('courses_subjects') }}">Courses & Subjects</a></li>
+            <li><a href="{{ url_for('view_marks') }}">View Marks</a></li>
+            <li><a href="{{ url_for('fee_details', student_id=student.student_id) }}">Fee Details</a></li>
+
+            <li><a href="{{ url_for('faculty_info') }}">Faculty Info</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Dashboard Overview</h2>
+            <p>Select an option from the menu above to proceed.</p>
+        </div>
+    </div>
+</body>
+</html>
