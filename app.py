@@ -170,7 +170,7 @@ def register():
         )
         db.session.add(new_student)
         db.session.commit()
-
+        #welcome
         # 2️⃣ Create login in master_users
         master_user = MasterUser(
             student_id=new_student.student_id,
